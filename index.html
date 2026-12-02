@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SpendWise – Smart Expense Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6fa;--cd:#fff;--tx:#0f172a;--mut:#64748b;--ln:#e6ebf2;--in:#f8fafc;--g:#059669;--r:#e11d48;--a:#d97706;--sh:0 1px 2px rgba(15,23,42,.05),0 10px 28px rgba(15,23,42,.06);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme=dark]{--bg:#0a111f;--cd:#121b2d;--tx:#e8edf5;--mut:#92a0b6;--ln:#212e45;--in:#0e1626;--g:#34d399;--r:#fb7185;--a:#fbbf24;--sh:0 10px 28px rgba(0,0,0,.4);color-scheme:dark}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0a111f;--cd:#121b2d;--tx:#e8edf5;--mut:#92a0b6;--ln:#212e45;--in:#0e1626;--g:#34d399;--r:#fb7185;--a:#fbbf24;--sh:0 10px 28px rgba(0,0,0,.4);color-scheme:dark}}
+*{box-sizing:border-box;margin:0}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--tx);font:500 15px/1.5 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+[hidden]{display:none!important}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid #3b82f6;outline-offset:2px}svg{width:18px;height:18px;flex:none}
+.app{display:grid;grid-template-columns:244px minmax(0,1fr)}
+.sb{position:sticky;top:0;height:100vh;padding:22px 16px;display:flex;flex-direction:column;gap:4px;background:var(--cd);border-right:1px solid var(--ln)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.02em;padding:0 8px 18px}
+.lg{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#10b981,#3b82f6 60%,#8b5cf6)}
+.nv a{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;color:var(--mut);text-decoration:none;font-weight:700;transition:background .2s}
+.nv a:hover{background:var(--in)}.nv a.on{background:color-mix(in srgb,#10b981 15%,transparent);color:var(--g)}
+.sb .gh{margin-top:auto}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;gap:10px;padding:14px 28px;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px)}
+h1{font-size:22px;letter-spacing:-.02em;margin-right:auto}h2{font-size:16px;margin-bottom:12px}
+main{padding:8px 28px 40px;max-width:1280px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 16px;border-radius:12px;border:1px solid var(--ln);background:var(--cd);font-weight:700;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}.btn.p{background:linear-gradient(135deg,#10b981,#0ea5a0);color:#fff;border:0}.btn.d{background:#e11d48;color:#fff;border:0}.btn.ic{width:42px;padding:0}.btn.gh{border-color:transparent;background:transparent;color:var(--mut);height:38px}
+input,select,textarea{width:100%;height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--ln);background:var(--in);font-size:16px}
+textarea{height:80px;padding:10px 12px;resize:vertical}.bad{border-color:var(--r)}#mo{width:auto}
+.card{background:var(--cd);border-radius:18px;box-shadow:var(--sh);padding:18px;border:1px solid var(--ln)}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:16px}
+.g2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;margin-bottom:16px}
+.sc{display:grid;gap:6px;align-content:start}
+.ib{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c)}
+.lb{color:var(--mut);font-size:13px;font-weight:700}.big{font-size:26px;letter-spacing:-.03em;font-weight:800;overflow-wrap:anywhere}
+.r2{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--mut);flex-wrap:wrap}
+.chip,.pill{padding:2px 9px;border-radius:99px;font-weight:700;font-size:12px;font-style:normal;white-space:nowrap;background:var(--in);color:var(--mut)}
+.g{color:var(--g)}.chip.g,.pill.g{background:color-mix(in srgb,var(--g) 15%,transparent)}.chip.b,.pill.r{background:color-mix(in srgb,var(--r) 15%,transparent);color:var(--r)}.chip.a{background:color-mix(in srgb,var(--a) 18%,transparent);color:var(--a)}
+.bar{height:7px;border-radius:9px;background:var(--in);overflow:hidden}.bar i{display:block;height:100%;border-radius:9px;transition:width .5s}
+.cb{position:relative;height:260px}.es{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--mut);align-content:center;gap:6px}
+.tr{display:grid;grid-template-columns:minmax(190px,2.2fr) 1.2fr 1fr .9fr 1fr 1.1fr 100px;gap:12px;align-items:center;padding:12px 6px;border-bottom:1px solid var(--ln)}
+.tr.th{color:var(--mut);font-size:12px;font-weight:700;padding-top:0}.tr:not(.th):hover{background:var(--in);cursor:pointer}.tr:last-child{border-bottom:0}
+.tt{display:flex;gap:12px;align-items:center;min-width:0}.tt div{min-width:0}.tt b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tt .ib{width:36px;height:36px}.tt small{display:none;color:var(--mut)}
+.am{text-align:right;font-weight:800;white-space:nowrap}.ac{display:flex;justify-content:flex-end;gap:2px}
+.ac button{width:32px;height:32px;border-radius:9px;border:0;background:transparent;color:var(--mut)}.ac button:hover{background:var(--ln);color:var(--tx)}
+.tr.mini{grid-template-columns:1fr auto}.tr.mini .tt small{display:block}
+.fb{display:grid;grid-template-columns:2fr repeat(5,1fr) auto;gap:10px;margin-bottom:16px}
+.pg{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:14px;color:var(--mut);font-size:13px;flex-wrap:wrap}
+.em{display:grid;place-items:center;text-align:center;gap:8px;padding:36px 12px;color:var(--mut)}.em .ib{width:56px;height:56px;border-radius:18px}
+.al{display:flex;gap:10px;align-items:center;padding:12px 16px;border-radius:14px;margin-bottom:16px;font-weight:700}
+.al.a{background:color-mix(in srgb,var(--a) 16%,transparent);color:var(--a)}.al.r{background:color-mix(in srgb,var(--r) 14%,transparent);color:var(--r)}
+.bg{display:grid;grid-template-columns:44px minmax(0,1.2fr) minmax(120px,1.6fr) 130px;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--ln)}.bg:last-child{border:0}
+.bg small{color:var(--mut);display:block}.row{display:flex;gap:10px;align-items:end;flex-wrap:wrap}.row label{flex:1;min-width:160px;font-size:13px;color:var(--mut);font-weight:700}
+.ov{position:fixed;inset:0;background:rgba(2,6,23,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}.ov.on{display:flex}
+.md{background:var(--cd);border-radius:20px;width:min(520px,100%);max-height:calc(100dvh - 32px);overflow:auto;padding:22px;animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(14px);opacity:0}}
+.fl{display:block;font-size:13px;color:var(--mut);font-weight:700;margin-bottom:12px}.fl input,.fl select,.fl textarea{margin-top:5px;color:var(--tx)}
+.er{display:block;color:var(--r);font-size:12px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:var(--in);border-radius:13px;margin-bottom:14px;border:1px solid var(--ln)}
+.seg button{height:38px;border:0;border-radius:10px;background:transparent;font-weight:700;color:var(--mut)}.seg button.on{background:var(--cd);color:var(--tx);box-shadow:var(--sh)}
+.act{display:flex;gap:10px;justify-content:flex-end;margin-top:6px}.dl{display:grid;grid-template-columns:110px 1fr;gap:8px 12px;margin-bottom:16px}.dl dt{color:var(--mut)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#0f172a;color:#fff;padding:11px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:.25s;z-index:60;font-weight:700}.toast.on{opacity:1;transform:translate(-50%,0)}
+.bn{display:none}
+@media(max-width:1180px){.tr{grid-template-columns:minmax(170px,2fr) 1.2fr 1fr .9fr 1.1fr 96px}.c-me{display:none}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.fb{grid-template-columns:repeat(3,1fr)}.fb input[type=search]{grid-column:span 3}}
+@media(max-width:860px){.app{grid-template-columns:1fr}.sb{display:none}.top{padding:12px 16px}main{padding:6px 16px 100px}h1{font-size:19px}
+.bn{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:25;background:var(--cd);border-top:1px solid var(--ln);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+.bn a{flex:1;display:grid;justify-items:center;gap:2px;padding:6px 0;font-size:11px;font-weight:700;color:var(--mut);text-decoration:none;min-height:48px}.bn a.on{color:var(--g)}
+.g2{grid-template-columns:1fr}.tr.th{display:none}.tr{grid-template-columns:1fr auto;grid-template-areas:"t a" "x x";padding:12px 0}.tr>.tt{grid-area:t}.tr>.am{grid-area:a}.tr>.ac{grid-area:x}.tt small{display:block}.c-cat,.c-dt,.c-ty,.c-me{display:none}.tr.mini .ac{display:none}
+.fb{grid-template-columns:1fr 1fr}.fb input[type=search]{grid-column:span 2}.bg{grid-template-columns:44px 1fr;}.bg>:nth-child(3),.bg>:nth-child(4){grid-column:1/-1}.toast{bottom:84px}}
+@media(max-width:560px){.g4{grid-template-columns:1fr}.ov{align-items:flex-end;padding:0}.md{border-radius:20px 20px 0 0;max-height:92dvh;width:100%}.btn.lbl span{display:none}.btn.lbl{width:42px;padding:0}#mo{max-width:130px}.top{gap:6px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="app">
+<aside class="sb"><div class="logo"><span class="lg"><i data-lucide="wallet"></i></span>SpendWise</div><nav class="nv" id="nv"></nav><button class="btn gh" id="clr"><i data-lucide="trash-2"></i>Clear all data</button></aside>
+<div>
+<header class="top"><h1 id="pt">Dashboard</h1><input id="mo" type="month" aria-label="Select month"><button class="btn ic" id="th" aria-label="Toggle dark mode"></button><button class="btn p lbl" id="add"><i data-lucide="plus"></i><span>Add transaction</span></button></header>
+<main>
+<section id="v-dashboard"><div class="g4" id="cards"></div>
+<div class="g2"><div class="card"><h2>Income vs expense</h2><div class="cb"><canvas id="c1"></canvas></div></div><div class="card"><h2>Spending by category</h2><div class="cb"><canvas id="c2"></canvas><div class="es" id="e2" hidden>No expenses this month</div></div></div></div>
+<div class="card" style="margin-bottom:16px"><h2>Monthly spending trend</h2><div class="cb"><canvas id="c3"></canvas></div></div>
+<div class="card"><h2>Recent transactions</h2><div id="rc"></div></div></section>
+<section id="v-transactions" hidden>
+<div class="card fb"><input id="fq" type="search" placeholder="Search transactions" aria-label="Search"><select id="ft" aria-label="Type"><option value="">All types</option><option value="income">Income</option><option value="expense">Expense</option></select><select id="fc" aria-label="Category"></select><input id="ff" type="date" aria-label="From date"><input id="fto" type="date" aria-label="To date"><select id="fs" aria-label="Sort"><option value="date-desc">Newest first</option><option value="date-asc">Oldest first</option><option value="amount-desc">Highest amount</option><option value="amount-asc">Lowest amount</option><option value="title-asc">Name A–Z</option></select><button class="btn" id="fx">Reset</button></div>
+<div class="card"><div class="tr th"><span>Transaction</span><span>Category</span><span>Date</span><span>Type</span><span class="c-me">Method</span><span style="text-align:right">Amount</span><span></span></div><div id="tl"></div><div class="pg" id="pg"></div></div></section>
+<section id="v-budget" hidden></section>
+<section id="v-analytics" hidden></section>
+</main></div></div>
+<nav class="bn" id="bn"></nav>
+<div class="ov" id="ov"><div class="md" id="md" role="dialog" aria-modal="true"></div></div><div class="toast" id="ts" role="status"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.383.0/dist/umd/lucide.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const EC=[['Food & Dining','utensils','#10b981'],['Shopping','shopping-bag','#8b5cf6'],['Transportation','car','#3b82f6'],['Education','graduation-cap','#f59e0b'],['Entertainment','clapperboard','#ec4899'],['Healthcare','heart-pulse','#ef4444'],['Bills & Utilities','receipt','#06b6d4'],['Rent','home','#6366f1'],['Travel','plane','#14b8a6'],['Other','circle-ellipsis','#94a3b8']];
+const IC=[['Salary','briefcase','#10b981'],['Freelance','laptop','#3b82f6'],['Business','store','#8b5cf6'],['Investments','trending-up','#06b6d4'],['Gifts','gift','#ec4899'],['Other','circle-ellipsis','#94a3b8']];
+const CATS={expense:EC,income:IC},PM=['UPI','Cash','Credit Card','Debit Card','Bank Transfer'],PS=8;
+const ci=(t,n)=>CATS[t].find(c=>c[0]===n)||CATS[t][CATS[t].length-1];
+const pad=n=>String(n).padStart(2,'0'),now=new Date(),today=now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate());
+let ym=today.slice(0,7),view='dashboard',f={q:'',type:'',cat:'',from:'',to:'',sort:'date-desc',page:1};
+const K='spendwise.v1';
+const T=[[1,'Monthly salary','income','Salary',85000,'Bank Transfer'],[3,'House rent','expense','Rent',22000,'Bank Transfer'],[5,'Electricity & broadband','expense','Bills & Utilities',3400,'UPI'],[6,'Grocery run','expense','Food & Dining',2600,'UPI'],[9,'Metro card top-up','expense','Transportation',1200,'Debit Card'],[12,'Dinner with friends','expense','Food & Dining',1800,'Credit Card'],[14,'Online course','expense','Education',2999,'Credit Card'],[16,'Freelance project','income','Freelance',18000,'Bank Transfer'],[18,'Weekend movie','expense','Entertainment',900,'UPI'],[20,'New sneakers','expense','Shopping',4200,'Credit Card'],[22,'Pharmacy','expense','Healthcare',850,'Cash'],[25,'Groceries','expense','Food & Dining',3100,'UPI'],[27,'Cab rides','expense','Transportation',1500,'UPI']];
+function seed(){let r=7,id=1;const rnd=()=>(r=(r*9301+49297)%233280)/233280,tx=[];
+for(let m=6;m>=0;m--){const d=new Date(now.getFullYear(),now.getMonth()-m,1),p=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-';
+T.forEach(t=>{if(m===0&&t[0]>now.getDate())return;if(t[3]==='Freelance'&&rnd()<.4)return;let a=t[4];if(t[2]==='expense'&&t[3]!=='Rent')a=Math.round(a*(.85+rnd()*.3)/10)*10;tx.push({id:'s'+id++,title:t[1],type:t[2],cat:t[3],amount:a,date:p+pad(t[0]),method:t[5],desc:''})});
+if(m===3)tx.push({id:'s'+id++,title:'Weekend trip',type:'expense',cat:'Travel',amount:9500,date:p+'24',method:'Credit Card',desc:'Hotel and train tickets'})}
+return{tx,budget:{total:52000,cats:{'Rent':22000,'Food & Dining':9000,'Shopping':5000,'Transportation':4000,'Education':3000,'Entertainment':2000,'Healthcare':2000,'Bills & Utilities':4000,'Travel':5000}},prefs:{}}}
+function load(){try{const r=JSON.parse(localStorage.getItem(K));if(r&&Array.isArray(r.tx))return r}catch(e){}return null}
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+let S=load()||seed();S.budget=S.budget||{total:0,cats:{}};S.budget.cats=S.budget.cats||{};S.prefs=S.prefs||{};save();
+const inr=new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:2,minimumFractionDigits:0}),$m=n=>inr.format(n);
+const cmp=new Intl.NumberFormat('en-IN',{notation:'compact',maximumFractionDigits:1});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fd=d=>new Date(d+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+const sum=(a,fn)=>a.reduce((s,x)=>s+fn(x),0),mk=d=>d.slice(0,7);
+const addM=(k,n)=>{const[y,m]=k.split('-').map(Number),d=new Date(y,m-1+n,1);return d.getFullYear()+'-'+pad(d.getMonth()+1)},mlab=k=>{const[y,m]=k.split('-').map(Number);return new Date(y,m-1,1).toLocaleDateString('en-IN',{month:'short'})};
+const mlong=k=>{const[y,m]=k.split('-').map(Number);return new Date(y,m-1,1).toLocaleDateString('en-IN',{month:'long',year:'numeric'})};
+const tot=(k,t)=>sum(S.tx.filter(x=>x.type===t&&mk(x.date)===k),x=>x.amount),spentBy=k=>{const o={};S.tx.forEach(x=>{if(x.type==='expense'&&mk(x.date)===k)o[x.cat]=(o[x.cat]||0)+x.amount});return o};
+const pc=(a,b)=>b?(a-b)/Math.abs(b)*100:(a?null:0),cl=(v,a=0,b=100)=>Math.max(a,Math.min(b,v)),months=n=>Array.from({length:n},(_,i)=>addM(ym,i-n+1));
+const chip=(p,up)=>{if(p===null)return'<span class="chip">New</span>';const good=up?p>=0:p<=0;return`<span class="chip ${Math.abs(p)<.05?'':good?'g':'b'}">${p>=0?'↑':'↓'} ${Math.abs(p).toFixed(1)}%</span>`};
+const icons=()=>window.lucide&&lucide.createIcons();
+let tt;function toast(m){const t=$('#ts');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
+const CH={};function chart(id,cfg){if(!window.Chart)return;if(CH[id])CH[id].destroy();CH[id]=new Chart($('#'+id),cfg)}
+function opt(sc=true){const o={responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{usePointStyle:true,boxWidth:8}},tooltip:{callbacks:{label:c=>` ${c.dataset.label||c.label}: ${$m(c.parsed.y??c.parsed)}`}}}};if(sc)o.scales={y:{beginAtZero:true,ticks:{callback:v=>cmp.format(v)}},x:{grid:{display:false}}};return o}
+const stat=p=>p>100?'r':p>=80?'a':'g',col={g:'#10b981',a:'#f59e0b',r:'#ef4444'};
+
+function row(t,mini){const inc=t.type==='income',[,ic,c]=ci(t.type,t.cat);
+const sub=`<small>${esc(t.cat)} · ${fd(t.date)} · ${esc(t.method)}</small>`;
+return`<div class="tr${mini?' mini':''}" data-id="${t.id}"><div class="tt"><span class="ib" style="--c:${c}"><i data-lucide="${ic}"></i></span><div><b>${esc(t.title)}</b>${sub}</div></div>${mini?'':`<span class="c-cat">${esc(t.cat)}</span><span class="c-dt">${fd(t.date)}</span><span class="c-ty"><em class="pill ${inc?'g':'r'}">${inc?'Income':'Expense'}</em></span><span class="c-me">${esc(t.method)}</span>`}<b class="am ${inc?'g':''}">${inc?'+':'−'}${$m(t.amount)}</b>${mini?'':`<span class="ac"><button data-a="v" aria-label="View details"><i data-lucide="eye"></i></button><button data-a="e" aria-label="Edit"><i data-lucide="pencil"></i></button><button data-a="d" aria-label="Delete"><i data-lucide="trash-2"></i></button></span>`}</div>`}
+const empty=(m)=>`<div class="em"><span class="ib" style="--c:#10b981"><i data-lucide="inbox"></i></span><b style="color:var(--tx)">${m}</b><span>Add a transaction to see it here.</span><button class="btn p" data-add>Add transaction</button></div>`;
+
+function rDash(){const inc=tot(ym,'income'),exp=tot(ym,'expense'),pm=addM(ym,-1),pi=tot(pm,'income'),pe=tot(pm,'expense'),end=addM(ym,1)+'-01',st=ym+'-01',B=S.budget.total;
+const bl=fn=>sum(S.tx.filter(t=>fn(t.date)),t=>t.type==='income'?t.amount:-t.amount),bal=bl(d=>d<end),pb=bl(d=>d<st),li=sum(S.tx.filter(t=>t.type==='income'&&t.date<end),t=>t.amount),sv=inc-exp;
+const eb=B?exp/B*100:inc?exp/inc*100:0;
+const cs=[['Total balance','wallet',$m(bal),chip(pc(bal,pb),1),cl(li?bal/li*100:0),'of income kept','#3b82f6'],['Total income','arrow-down-left',$m(inc),chip(pc(inc,pi),1),cl(pi?inc/pi*100:inc?100:0),'of last month','#10b981'],['Total expenses','arrow-up-right',$m(exp),chip(pc(exp,pe),0),cl(eb),B?'of budget used':'of income','#8b5cf6'],['Monthly savings','piggy-bank',$m(sv),chip(pc(sv,pi-pe),1),cl(inc?sv/inc*100:0),'savings rate','#06b6d4']];
+$('#cards').innerHTML=cs.map(c=>`<div class="card sc"><span class="ib" style="--c:${c[6]}"><i data-lucide="${c[1]}"></i></span><span class="lb">${c[0]}</span><b class="big">${c[2]}</b><div class="r2">${c[3]}<span>vs ${mlab(pm)}</span></div><div class="bar" title="${Math.round(c[4])}% ${c[5]}"><i style="width:${c[4]}%;background:${c[6]}"></i></div><small class="lb">${Math.round(c[4])}% ${c[5]}</small></div>`).join('');
+const M6=months(6),M12=months(12);
+chart('c1',{type:'bar',data:{labels:M6.map(mlab),datasets:[{label:'Income',data:M6.map(m=>tot(m,'income')),backgroundColor:'#10b981',borderRadius:6},{label:'Expense',data:M6.map(m=>tot(m,'expense')),backgroundColor:'#8b5cf6',borderRadius:6}]},options:opt()});
+const sp=spentBy(ym),ks=EC.filter(c=>sp[c[0]]);$('#e2').hidden=ks.length>0;
+chart('c2',{type:'doughnut',data:{labels:ks.map(c=>c[0]),datasets:[{data:ks.map(c=>sp[c[0]]),backgroundColor:ks.map(c=>c[2]),borderWidth:0}]},options:{...opt(0),cutout:'66%'}});
+chart('c3',{type:'line',data:{labels:M12.map(mlab),datasets:[{label:'Expenses',data:M12.map(m=>tot(m,'expense')),borderColor:'#3b82f6',backgroundColor:'rgba(59,130,246,.14)',fill:true,tension:.35,pointRadius:3}]},options:opt()});
+const r=[...S.tx].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5);$('#rc').innerHTML=r.length?r.map(t=>row(t,1)).join(''):empty('No transactions yet')}
+
+function filt(){let a=S.tx.filter(t=>(!f.type||t.type===f.type)&&(!f.cat||t.cat===f.cat)&&(!f.from||t.date>=f.from)&&(!f.to||t.date<=f.to)&&(!f.q||(t.title+' '+t.cat+' '+t.method+' '+(t.desc||'')).toLowerCase().includes(f.q)));
+const[s,d]=f.sort.split('-');a.sort((x,y)=>{const v=s==='date'?x.date.localeCompare(y.date):s==='amount'?x.amount-y.amount:x.title.localeCompare(y.title);return d==='asc'?v:-v});return a}
+function rList(){const a=filt(),n=Math.max(1,Math.ceil(a.length/PS));f.page=cl(f.page,1,n);const p=a.slice((f.page-1)*PS,f.page*PS);
+$('#tl').innerHTML=p.length?p.map(t=>row(t)).join(''):(S.tx.length?`<div class="em"><span class="ib" style="--c:#3b82f6"><i data-lucide="search-x"></i></span><b style="color:var(--tx)">No matches</b><span>Try changing or resetting your filters.</span></div>`:empty('No transactions yet'));
+const i=sum(a.filter(t=>t.type==='income'),t=>t.amount),e=sum(a.filter(t=>t.type==='expense'),t=>t.amount);
+$('#pg').innerHTML=a.length?`<span>${a.length} transactions · <b class="g">+${$m(i)}</b> · −${$m(e)}</span><span><button class="btn" data-pg="-1" ${f.page<2?'disabled':''}>Previous</button> Page ${f.page} of ${n} <button class="btn" data-pg="1" ${f.page>=n?'disabled':''}>Next</button></span>`:''}
+
+function rBud(){const sp=spentBy(ym),spent=sum(Object.values(sp),x=>x),B=S.budget.total||0,p=B?spent/B*100:0,s=stat(p);
+$('#v-budget').innerHTML=(B&&p>=80?`<div class="al ${p>100?'r':'a'}"><i data-lucide="alert-triangle"></i>${p>100?`Budget exceeded by ${$m(spent-B)} in ${mlong(ym)}.`:`You’ve used ${p.toFixed(0)}% of your ${mlong(ym)} budget.`}</div>`:'')+
+`<div class="card" style="margin-bottom:16px"><h2>Monthly budget · ${mlong(ym)}</h2><div class="g4" style="margin-bottom:16px">${[['Budget',B?$m(B):'Not set'],['Spent',$m(spent)],['Remaining',B?$m(B-spent):'–'],['Used',B?p.toFixed(0)+'%':'–']].map(x=>`<div><span class="lb">${x[0]}</span><b class="big" style="display:block">${x[1]}</b></div>`).join('')}</div><div class="bar" style="height:12px;margin-bottom:16px"><i style="width:${cl(p)}%;background:${col[s]}"></i></div><div class="row"><label>Set monthly budget (₹)<input id="bt" type="number" min="0" step="100" value="${B||''}" placeholder="e.g. 50000"></label><button class="btn p" id="bs">Save budget</button></div></div>
+<div class="card"><h2>Category budgets</h2>${EC.map(c=>{const b=S.budget.cats[c[0]]||0,x=sp[c[0]]||0,q=b?x/b*100:0,z=stat(q);return`<div class="bg"><span class="ib" style="--c:${c[2]}"><i data-lucide="${c[1]}"></i></span><div><b>${c[0]}</b><small>${$m(x)} spent${b?' of '+$m(b):''}</small></div><div>${b?`<div class="bar"><i style="width:${cl(q)}%;background:${col[z]}"></i></div><small style="margin-top:4px">${q>100?`Exceeded by ${$m(x-b)}`:q>=80?`${q.toFixed(0)}% used – nearing limit`:`${$m(b-x)} left`}</small>`:'<small>No budget set</small>'}</div><input type="number" min="0" step="100" data-bc="${esc(c[0])}" value="${b||''}" placeholder="Budget ₹" aria-label="${c[0]} budget"></div>`}).join('')}</div>`}
+
+function rAn(){const y=ym.slice(0,4),ms=Array.from({length:12},(_,i)=>y+'-'+pad(i+1)),inc=tot(ym,'income'),exp=tot(ym,'expense'),sp=spentBy(ym),ks=EC.filter(c=>sp[c[0]]).sort((a,b)=>sp[b[0]]-sp[a[0]]),top=ks[0];
+$('#v-analytics').innerHTML=`<div class="g4">${[['Total income','arrow-down-left',$m(inc),'#10b981'],['Total expenses','arrow-up-right',$m(exp),'#8b5cf6'],['Savings','piggy-bank',$m(inc-exp),'#06b6d4'],['Top spending category',top?top[1]:'tag',top?`${top[0]}`:'–','#f59e0b']].map(c=>`<div class="card sc"><span class="ib" style="--c:${c[3]}"><i data-lucide="${c[1]}"></i></span><span class="lb">${c[0]}</span><b class="big" style="font-size:${top&&c[0][0]==='T'&&c[0][1]==='o'&&c[0].length>14?'20':'26'}px">${c[2]}</b>${c[0][0]==='T'&&c[0].length>14&&top?`<small class="lb">${$m(sp[top[0]])} this month</small>`:''}</div>`).join('')}</div>
+<div class="g2"><div class="card"><h2>Income vs expense · ${y}</h2><div class="cb"><canvas id="a1"></canvas></div></div><div class="card"><h2>Category expenses · ${mlong(ym)}</h2>${ks.length?ks.map(c=>`<div style="margin-bottom:12px"><div class="r2" style="justify-content:space-between;color:var(--tx);margin-bottom:4px"><b>${c[0]}</b><span>${$m(sp[c[0]])} · ${(sp[c[0]]/exp*100).toFixed(0)}%</span></div><div class="bar"><i style="width:${sp[c[0]]/exp*100}%;background:${c[2]}"></i></div></div>`).join(''):'<div class="em">No expenses recorded this month.</div>'}</div></div>
+<div class="card"><h2>Monthly spending trend · ${y}</h2><div class="cb"><canvas id="a2"></canvas></div></div>`;
+chart('a1',{type:'bar',data:{labels:ms.map(mlab),datasets:[{label:'Income',data:ms.map(m=>tot(m,'income')),backgroundColor:'#10b981',borderRadius:6},{label:'Expense',data:ms.map(m=>tot(m,'expense')),backgroundColor:'#8b5cf6',borderRadius:6}]},options:opt()});
+chart('a2',{type:'line',data:{labels:ms.map(mlab),datasets:[{label:'Expenses',data:ms.map(m=>tot(m,'expense')),borderColor:'#3b82f6',backgroundColor:'rgba(59,130,246,.14)',fill:true,tension:.35,pointRadius:3}]},options:opt()})}
+
+const V={dashboard:['Dashboard','layout-dashboard',rDash],transactions:['Transactions','arrow-left-right',rList],budget:['Budget','piggy-bank',rBud],analytics:['Analytics','bar-chart-3',rAn]};
+$('#nv').innerHTML=Object.entries(V).map(([k,v])=>`<a href="#${k}" data-v="${k}"><i data-lucide="${v[1]}"></i><span>${v[0]}</span></a>`).join('');$('#bn').innerHTML=$('#nv').innerHTML;
+function render(){applyChartTheme();$$('main section').forEach(s=>s.hidden=s.id!=='v-'+view);$$('[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===view));$('#pt').textContent=V[view][0];$('#mo').value=ym;V[view][2]();icons()}
+function route(){const h=location.hash.slice(1);view=V[h]?h:'dashboard';window.scrollTo(0,0);render()}
+function applyChartTheme(){if(!window.Chart)return;const s=getComputedStyle(document.documentElement);Chart.defaults.color=s.getPropertyValue('--mut').trim();Chart.defaults.borderColor=s.getPropertyValue('--ln').trim();Chart.defaults.font.family='Manrope,system-ui,sans-serif'}
+function theme(d){document.documentElement.dataset.theme=d?'dark':'light';$('#th').innerHTML=`<i data-lucide="${d?'sun':'moon'}"></i>`;icons()}
+let dark=S.prefs.dark??matchMedia('(prefers-color-scheme: dark)').matches;theme(dark);
+
+function ov(h){$('#md').innerHTML=h;$('#ov').classList.add('on');document.body.style.overflow='hidden';icons();const i=$('#md input:not([type=hidden])');if(i&&matchMedia('(min-width:700px)').matches)i.focus()}
+function closeOv(){$('#ov').classList.remove('on');document.body.style.overflow=''}
+function setType(ty,cat){$('#ty').value=ty;$$('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.ty===ty));$('#fcat').innerHTML='<option value="">Select category</option>'+CATS[ty].map(c=>`<option${c[0]===cat?' selected':''}>${c[0]}</option>`).join('')}
+function form(t){const e=!!t;t=t||{type:'expense',date:today,method:'UPI'};
+ov(`<h2>${e?'Edit':'Add'} transaction</h2><form id="tf" novalidate data-id="${e?t.id:''}"><div class="seg"><button type="button" data-ty="expense">Expense</button><button type="button" data-ty="income">Income</button></div><input type="hidden" id="ty">
+<label class="fl">Transaction name<input id="fn" maxlength="60" placeholder="e.g. Grocery run" value="${esc(t.title||'')}"><span class="er"></span></label>
+<div class="two"><label class="fl">Amount (₹)<input id="fa" type="number" step="0.01" min="0" inputmode="decimal" value="${t.amount||''}"><span class="er"></span></label><label class="fl">Date<input id="fd" type="date" value="${t.date}"><span class="er"></span></label></div>
+<div class="two"><label class="fl">Category<select id="fcat"></select><span class="er"></span></label><label class="fl">Payment method<select id="fm">${PM.map(m=>`<option${m===t.method?' selected':''}>${m}</option>`).join('')}</select></label></div>
+<label class="fl">Description (optional)<textarea id="fde" maxlength="200">${esc(t.desc||'')}</textarea></label><div class="act"><button type="button" class="btn" data-close>Cancel</button><button class="btn p">Save transaction</button></div></form>`);setType(t.type,t.cat)}
+function detail(t){const inc=t.type==='income';ov(`<h2>${esc(t.title)}</h2><dl class="dl"><dt>Amount</dt><dd><b class="${inc?'g':''}">${inc?'+':'−'}${$m(t.amount)}</b></dd><dt>Type</dt><dd>${inc?'Income':'Expense'}</dd><dt>Category</dt><dd>${esc(t.cat)}</dd><dt>Date</dt><dd>${fd(t.date)}</dd><dt>Payment</dt><dd>${esc(t.method)}</dd><dt>Description</dt><dd>${t.desc?esc(t.desc):'–'}</dd></dl><div class="act"><button class="btn" data-close>Close</button><button class="btn" data-a="e" data-id="${t.id}">Edit</button><button class="btn d" data-a="d" data-id="${t.id}">Delete</button></div>`)}
+function confirmDel(t){ov(`<h2>Delete transaction?</h2><p style="margin-bottom:16px;color:var(--mut)">“${esc(t.title)}” (${$m(t.amount)}) will be removed permanently.</p><div class="act"><button class="btn" data-close>Cancel</button><button class="btn d" data-del="${t.id}">Delete</button></div>`)}
+
+document.addEventListener('submit',e=>{if(e.target.id!=='tf')return;e.preventDefault();const v=id=>$('#'+id).value.trim(),er={},title=v('fn'),amt=parseFloat(v('fa')),date=v('fd'),cat=v('fcat');
+if(title.length<2)er.fn='Enter a name with at least 2 characters.';if(!(amt>0))er.fa='Enter an amount greater than 0.';if(!date)er.fd='Choose a date.';if(!cat)er.fcat='Choose a category.';
+$$('#tf .er').forEach(x=>x.textContent='');$$('#tf .bad').forEach(x=>x.classList.remove('bad'));
+for(const k in er){$('#'+k).classList.add('bad');$('#'+k).parentNode.querySelector('.er').textContent=er[k]}if(Object.keys(er).length)return;
+const id=e.target.dataset.id,o={title,amount:Math.round(amt*100)/100,type:v('ty'),cat,date,method:v('fm'),desc:v('fde')};
+if(id)Object.assign(S.tx.find(t=>t.id===id),o);else S.tx.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),...o});
+save();closeOv();render();toast(id?'Transaction updated':'Transaction saved')});
+document.addEventListener('click',e=>{const t=e.target,g=s=>t.closest(s);
+if(t.id==='ov'||g('[data-close]'))return closeOv();
+if(g('#add')||g('[data-add]'))return form();
+if(g('[data-ty]'))return setType(g('[data-ty]').dataset.ty);
+const a=g('[data-a]');if(a){const id=a.dataset.id||a.closest('.tr').dataset.id,x=S.tx.find(q=>q.id===id);if(!x)return;return a.dataset.a==='v'?detail(x):a.dataset.a==='e'?form(x):confirmDel(x)}
+if(g('[data-del]')){S.tx=S.tx.filter(q=>q.id!==g('[data-del]').dataset.del);save();closeOv();render();return toast('Transaction deleted')}
+const r=g('.tr[data-id]');if(r&&!g('.th')){return detail(S.tx.find(q=>q.id===r.dataset.id))}
+if(g('[data-pg]')){f.page+=+g('[data-pg]').dataset.pg;return render()}
+if(g('#th')){dark=!dark;S.prefs.dark=dark;save();theme(dark);return render()}
+if(g('#bs')){S.budget.total=Math.max(0,parseFloat($('#bt').value)||0);save();render();return toast('Budget saved')}
+if(g('#fx')){f={q:'',type:'',cat:'',from:'',to:'',sort:'date-desc',page:1};['fq','ft','fc','ff','fto'].forEach(i=>$('#'+i).value='');$('#fs').value='date-desc';return render()}
+if(g('#clr')){ov(`<h2>Clear all data?</h2><p style="margin-bottom:16px;color:var(--mut)">This removes every transaction and budget from this browser.</p><div class="act"><button class="btn" data-close>Cancel</button><button class="btn d" id="clr2">Clear data</button></div>`)}
+if(g('#clr2')){S={tx:[],budget:{total:0,cats:{}},prefs:S.prefs};save();closeOv();render();toast('All data cleared')}});
+document.addEventListener('change',e=>{const c=e.target.dataset.bc;if(c){const v=Math.max(0,parseFloat(e.target.value)||0);if(v)S.budget.cats[c]=v;else delete S.budget.cats[c];save();render();toast('Category budget saved')}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeOv()});
+$('#fc').innerHTML='<option value="">All categories</option>'+[...new Set([...EC,...IC].map(c=>c[0]))].map(n=>`<option>${n}</option>`).join('');
+[['fq','q'],['ft','type'],['fc','cat'],['ff','from'],['fto','to'],['fs','sort']].forEach(([i,k])=>$('#'+i).addEventListener('input',e=>{f[k]=k==='q'?e.target.value.trim().toLowerCase():e.target.value;f.page=1;rList();icons()}));
+$('#mo').addEventListener('change',e=>{if(/^\d{4}-\d{2}$/.test(e.target.value)){ym=e.target.value;render()}});
+addEventListener('hashchange',route);route();
+</script></body></html>
